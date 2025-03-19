@@ -25,6 +25,14 @@ Below is the example with UMU. Since pressure vessel shares `/tmp` with host we 
 GAMEID=0 STEAM_COMPAT_INSTALL_PATH=/game/install/location umu-run galaxy.exe game.exe
 ```
 
+### Breakdown
+
+- STEAM_COMPAT_INSTALL_PATH - is a install location that galaxy-helper uses to determine game details. This path is also used by UMU to ensure it is available in the container runtime.
+- GAMEID - standard variable for umu. Used to automatically apply required workarounds for games.
+- umu-run - umu entry point
+- galaxy.exe - main executable of galaxy-helper. It should be located together with its `libgalaxyunixlib.dll.so`. The exe doesn't need to be in your current directory - just ensure to provide full path to its location.
+- game.exe - normal command you'd run to start the game.
+
 ## Doing this in Heroic (LINUX)
 Until overlay support ships in Heroic itself its still possible to add injection code.  
 You need to create custom wrapper script that will modify the launch command to include path to `galaxy.exe` before game executable itself. Make sure the executable is in location that is accessible from within umu container.
@@ -62,14 +70,6 @@ exec "${NEW_ARGS[@]}"
 
 
 ```
-
-### Breakdown
-
-- STEAM_COMPAT_INSTALL_PATH - is a install location that galaxy-helper uses to determine game details. This path is also used by UMU to ensure it is available in the container runtime.
-- GAMEID - standard variable for umu. Used to automatically apply required workarounds for games.
-- umu-run - umu entry point
-- galaxy.exe - main executable of galaxy-helper. It should be located together with its `libgalaxyunixlib.dll.so`. The exe doesn't need to be in your current directory - just ensure to provide full path to its location.
-- game.exe - normal command you'd run to start the game.
 
 ## Current limitations
 
